@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3 Tier App</title>
+</head>
+<body>
+    <h1>Users List</h1>
+    <button onclick="loadUsers()">Load Users</button>
+    <ul id="userList"></ul>
+
+    <script>
+        function loadUsers() {
+            fetch('http://localhost:3000/users')
+                .then(response => response.json())
+                .then(data => {
+                    const list = document.getElementById('userList');
+                    list.innerHTML = '';
+                    data.forEach(user => {
+                        const li = document.createElement('li');
+                        li.textContent = user.name;
+                        list.appendChild(li);
+                    });
+                });
+        }
+    </script>
+</body>
+</html>

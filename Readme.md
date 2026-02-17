@@ -1,0 +1,1 @@
+This project is to learn end to end devops implementation in SDLC. 
